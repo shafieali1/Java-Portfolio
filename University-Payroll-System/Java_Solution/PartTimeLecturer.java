@@ -10,8 +10,8 @@ public class PartTimeLecturer extends Lecturer {
             double hourlyRate) {
 
         super(id, name);
-        this.teachingHours = teachingHours;
-        this.hourlyRate = hourlyRate;
+        this.teachingHours = requireNonNegative(teachingHours, "Teaching hours");
+        this.hourlyRate = requireNonNegative(hourlyRate, "Hourly rate");
     }
 
     public double getTeachingHours() {
