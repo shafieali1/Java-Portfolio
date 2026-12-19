@@ -4,8 +4,14 @@ public abstract class Lecturer {
     private String name;
 
     public Lecturer(String lecturerId, String name) {
-        this.lecturerId = lecturerId;
-        this.name = name;
+        if (lecturerId == null || lecturerId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Lecturer ID is required.");
+        }
+        this.lecturerId = lecturerId.trim();
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Lecturer name is required.");
+        }
+        this.name = name.trim();
     }
 
     public String getLecturerId() {
