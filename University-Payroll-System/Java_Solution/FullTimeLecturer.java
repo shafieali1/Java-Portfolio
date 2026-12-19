@@ -22,7 +22,7 @@ public class FullTimeLecturer extends Lecturer {
     }
 
     public void setBasicSalary(double basicSalary) {
-        this.basicSalary = basicSalary;
+        this.basicSalary = requireNonNegative(basicSalary, "Basic salary");
     }
 
     public double getResearchAllowance() {
@@ -30,7 +30,7 @@ public class FullTimeLecturer extends Lecturer {
     }
 
     public void setResearchAllowance(double researchAllowance) {
-        this.researchAllowance = researchAllowance;
+        this.researchAllowance = requireNonNegative(researchAllowance, "Research allowance");
     }
 
     public double getAdministrativeAllowance() {
@@ -38,7 +38,14 @@ public class FullTimeLecturer extends Lecturer {
     }
 
     public void setAdministrativeAllowance(double administrativeAllowance) {
-        this.administrativeAllowance = administrativeAllowance;
+        this.administrativeAllowance = requireNonNegative(administrativeAllowance, "Administrative allowance");
+    }
+
+    private double requireNonNegative(double value, String field) {
+        if (value < 0 || Double.isNaN(value) || Double.isInfinite(value)) {
+            throw new IllegalArgumentException(field + " must be a valid non-negative number.");
+        }
+        return value;
     }
 
     @Override
