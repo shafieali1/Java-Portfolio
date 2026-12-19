@@ -12,15 +12,15 @@ class Loan {
         annualInterestRate = 2.5;
         numberOfYears = 1;
         loanAmount = 1000;
-
+        loanDate = new Date();
     }
 
     // Constructor with arguments
     public Loan(double annualInterestRate, int numberOfYears,
                 double loanAmount) {
-        this.annualInterestRate = annualInterestRate;
-        this.numberOfYears = numberOfYears;
-        this.loanAmount = loanAmount;
+        setAnnualInterestRate(annualInterestRate);
+        setNumberOfYears(numberOfYears);
+        setLoanAmount(loanAmount);
         this.loanDate = new Date();
     }
 
@@ -43,21 +43,32 @@ class Loan {
 
     // Setters
     public void setAnnualInterestRate(double annualInterestRate) {
+        if (annualInterestRate < 0) {
+            throw new IllegalArgumentException("Interest rate cannot be negative.");
+        }
         this.annualInterestRate = annualInterestRate;
     }
 
     public void setNumberOfYears(int numberOfYears) {
+        if (numberOfYears <= 0) {
+            throw new IllegalArgumentException("Number of years must be positive.");
+        }
         this.numberOfYears = numberOfYears;
     }
 
     public void setLoanAmount(double loanAmount) {
+        if (loanAmount <= 0) {
+            throw new IllegalArgumentException("Loan amount must be positive.");
+        }
         this.loanAmount = loanAmount;
     }
 
     // Monthly payment
     public double getMonthlyPayment() {
         double monthlyInterestRate = annualInterestRate / 1200;
-
+        if (monthlyInterestRate == 0) {
+            return loanAmount / (numberOfYears * 12.0);
+        }
         return loanAmount * monthlyInterestRate /
                 (1 - 1 / Math.pow(1 + monthlyInterestRate,
                         numberOfYears * 12));
@@ -81,6 +92,9 @@ class BMI {
 
     // Constructor with name, age, weight, and height
     public BMI(String name, int age, double weight, double height) {
+        if (age <= 0 || weight <= 0 || height <= 0) {
+            throw new IllegalArgumentException("Age, weight, and height must be positive.");
+        }
         this.name = name;
         this.age = age;
         this.weight = weight;
@@ -90,10 +104,7 @@ class BMI {
     // Constructor with name, weight, and height
     // Default age = 20
     public BMI(String name, double weight, double height) {
-        this.name = name;
-        this.age = 20;
-        this.weight = weight;
-        this.height = height;
+        this(name, 20, weight, height);
     }
 
     // Get BMI
@@ -196,7 +207,7 @@ class Course {
 
     // Get students
     public String[] getStudents() {
-        return students;
+        return java.util.Arrays.copyOf(students, numberOfStudents);
     }
 
     // Get number of students
