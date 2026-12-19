@@ -19,7 +19,7 @@ public class PartTimeLecturer extends Lecturer {
     }
 
     public void setTeachingHours(double teachingHours) {
-        this.teachingHours = teachingHours;
+        this.teachingHours = requireNonNegative(teachingHours, "Teaching hours");
     }
 
     public double getHourlyRate() {
@@ -27,7 +27,14 @@ public class PartTimeLecturer extends Lecturer {
     }
 
     public void setHourlyRate(double hourlyRate) {
-        this.hourlyRate = hourlyRate;
+        this.hourlyRate = requireNonNegative(hourlyRate, "Hourly rate");
+    }
+
+    private double requireNonNegative(double value, String field) {
+        if (value < 0 || Double.isNaN(value) || Double.isInfinite(value)) {
+            throw new IllegalArgumentException(field + " must be a valid non-negative number.");
+        }
+        return value;
     }
 
     @Override
