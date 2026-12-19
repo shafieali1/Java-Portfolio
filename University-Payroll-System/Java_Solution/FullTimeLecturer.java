@@ -12,9 +12,9 @@ public class FullTimeLecturer extends Lecturer {
             double administrativeAllowance) {
 
         super(id, name);
-        this.basicSalary = basicSalary;
-        this.researchAllowance = researchAllowance;
-        this.administrativeAllowance = administrativeAllowance;
+        this.basicSalary = requireNonNegative(basicSalary, "Basic salary");
+        this.researchAllowance = requireNonNegative(researchAllowance, "Research allowance");
+        this.administrativeAllowance = requireNonNegative(administrativeAllowance, "Administrative allowance");
     }
 
     public double getBasicSalary() {
