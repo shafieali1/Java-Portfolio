@@ -19,7 +19,10 @@ public abstract class Lecturer {
     }
 
     public void setLecturerId(String lecturerId) {
-        this.lecturerId = lecturerId;
+        if (lecturerId == null || lecturerId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Lecturer ID is required.");
+        }
+        this.lecturerId = lecturerId.trim();
     }
 
     public String getName() {
@@ -27,7 +30,10 @@ public abstract class Lecturer {
     }
 
     public void setName(String name) {
-        this.name = name;
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Lecturer name is required.");
+        }
+        this.name = name.trim();
     }
 
     public abstract double calculateSalary();
